@@ -1,0 +1,16 @@
+{
+  "title": "[BUG] Device enrollment fails silently when ManageXR app version is below 3.2",
+  "severity": "high",
+  "environment": "Production — ManageXR Portal v4.1.0 / Meta Quest 3 running ManageXR app v3.1.2",
+  "steps_to_reproduce": [
+    "Ensure a Meta Quest 3 headset has ManageXR app version 3.1.2 installed (below the required 3.2)",
+    "Admin generates a QR code enrollment token in the ManageXR portal",
+    "Put the headset into initial setup / enrollment mode",
+    "Scan the QR code on the headset using the ManageXR enrollment screen",
+    "Observe the headset screen and the ManageXR admin portal"
+  ],
+  "actual_result": "The headset displays a generic 'Something went wrong' message with no actionable detail. The ManageXR admin portal shows no enrollment attempt in the logs — the failed enrollment is silently dropped and never recorded.",
+  "expected_result": "The headset should display a specific error message indicating that the ManageXR app version is incompatible (requires v3.2+) with a prompt to update. The failed enrollment attempt should be logged in the admin portal with error code APP_VERSION_INCOMPATIBLE.",
+  "impact": "IT administrators are unable to diagnose why enrollment is failing for a subset of their headset fleet. Silent failures create operational blind spots: admins do not know which devices failed enrollment or why. Support ticket volume increases as admins cannot self-serve the root cause. Affects all organizations attempting to enroll headsets running ManageXR app below v3.2.",
+  "suggested_fix": "Add a version check at the start of the enrollment handshake. If the client app version is below the minimum required (3.2), the server should return a structured error response with code APP_VERSION_INCOMPATIBLE and a human-readable message. The headset client should surface this message to the user. The enrollment service should log all failed attempts regardless of failure type."
+}

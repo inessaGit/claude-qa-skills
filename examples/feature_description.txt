@@ -1,0 +1,22 @@
+ManageXR Device Enrollment
+
+ManageXR is an MDM (Mobile Device Management) platform for XR (extended reality) devices including Meta Quest headsets. The Device Enrollment feature allows IT administrators to add new XR headsets to their organization's ManageXR workspace.
+
+Enrollment methods supported:
+1. QR Code Enrollment: Admin generates a QR code in the ManageXR web portal. The unprovisioned headset scans the QR code during initial setup to automatically join the workspace and receive the assigned device profile.
+2. PIN Enrollment: Admin generates a 6-digit enrollment PIN in the portal. User enters the PIN manually on the headset during setup.
+3. Bulk Enrollment CSV: Admin uploads a CSV file with serial numbers to pre-register multiple devices before they arrive.
+
+Key behaviors:
+- Enrollment codes/QR codes expire after 24 hours
+- A device can only be enrolled in one workspace at a time
+- Enrollment applies the default device profile automatically on success
+- Failed enrollments are logged with error codes in the admin portal
+- Admin receives email notification when enrollment count exceeds 90% of license limit
+- Device appears as "Pending" in the portal until the headset completes first sync
+- Admins can revoke an enrollment code before it is used
+
+Constraints:
+- Supported headsets: Meta Quest 2, Meta Quest 3, Meta Quest Pro
+- Requires ManageXR app v3.2+ on the headset
+- Workspace must have available device licenses

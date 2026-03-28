@@ -1,0 +1,124 @@
+[
+  {
+    "id": "TC-001",
+    "title": "Successful QR code enrollment with valid code on Meta Quest 3",
+    "preconditions": [
+      "Admin is logged into ManageXR portal",
+      "Workspace has at least 1 available device license",
+      "Meta Quest 3 is factory reset and in initial setup mode",
+      "ManageXR app v3.2+ is available on the headset"
+    ],
+    "steps": [
+      "Navigate to Devices > Enroll Device in the ManageXR portal",
+      "Select 'QR Code' enrollment method",
+      "Copy or display the generated QR code",
+      "On the Meta Quest 3, proceed to the ManageXR enrollment screen during setup",
+      "Scan the QR code using the headset camera",
+      "Wait for the enrollment confirmation screen on the headset"
+    ],
+    "expected_result": "Headset displays enrollment success message, device appears as 'Pending' in the ManageXR portal within 30 seconds, and the default device profile is queued for application",
+    "priority": "high",
+    "type": "positive"
+  },
+  {
+    "id": "TC-002",
+    "title": "PIN enrollment completes successfully with valid 6-digit PIN",
+    "preconditions": [
+      "Admin is logged into ManageXR portal",
+      "Workspace has at least 1 available device license",
+      "Meta Quest 2 is in initial setup mode"
+    ],
+    "steps": [
+      "Navigate to Devices > Enroll Device in the ManageXR portal",
+      "Select 'PIN' enrollment method and generate a PIN",
+      "Note the displayed 6-digit enrollment PIN",
+      "On the headset, navigate to the ManageXR enrollment screen",
+      "Enter the 6-digit PIN using the on-screen keyboard",
+      "Confirm the PIN entry"
+    ],
+    "expected_result": "Enrollment succeeds, device appears as 'Pending' in the portal, and admin receives confirmation that the device is enrolled",
+    "priority": "high",
+    "type": "positive"
+  },
+  {
+    "id": "TC-003",
+    "title": "Enrollment fails with expired QR code",
+    "preconditions": [
+      "Admin previously generated a QR code enrollment token",
+      "More than 24 hours have elapsed since the QR code was generated",
+      "Meta Quest headset is in enrollment mode"
+    ],
+    "steps": [
+      "Attempt to scan an enrollment QR code that was generated more than 24 hours ago",
+      "Observe the response on the headset enrollment screen"
+    ],
+    "expected_result": "Headset displays an error message indicating the enrollment code is expired or invalid; the device is NOT added to the workspace; the failed attempt is logged in the ManageXR admin portal with an expiry error code",
+    "priority": "high",
+    "type": "negative"
+  },
+  {
+    "id": "TC-004",
+    "title": "Enrollment blocked when workspace has no available device licenses",
+    "preconditions": [
+      "Admin is logged into ManageXR portal",
+      "Workspace device license count is at the maximum (0 licenses remaining)"
+    ],
+    "steps": [
+      "Navigate to Devices > Enroll Device in the ManageXR portal",
+      "Attempt to generate a new enrollment QR code or PIN"
+    ],
+    "expected_result": "Portal displays an error or warning stating that the device license limit has been reached; no enrollment code is generated; admin is prompted to upgrade their license",
+    "priority": "high",
+    "type": "negative"
+  },
+  {
+    "id": "TC-005",
+    "title": "Admin email notification triggered at 90% license capacity",
+    "preconditions": [
+      "Workspace has 10 total device licenses",
+      "8 devices are currently enrolled (80% capacity)",
+      "Admin email notifications are enabled in workspace settings"
+    ],
+    "steps": [
+      "Enroll a 9th device into the workspace (bringing capacity to 90%)",
+      "Check the admin email inbox associated with the workspace"
+    ],
+    "expected_result": "Admin receives an email notification warning that the workspace has reached 90% of its device license limit, with a link to manage licenses",
+    "priority": "medium",
+    "type": "edge"
+  },
+  {
+    "id": "TC-006",
+    "title": "Revoked enrollment code cannot be used to enroll a device",
+    "preconditions": [
+      "Admin has generated an enrollment QR code that has not yet been used",
+      "The QR code is still within its 24-hour validity window"
+    ],
+    "steps": [
+      "In the ManageXR portal, navigate to the pending enrollment code",
+      "Click 'Revoke' to invalidate the enrollment code",
+      "Attempt to use the revoked QR code on a Meta Quest headset"
+    ],
+    "expected_result": "Headset displays an error indicating the enrollment code is invalid; device is not enrolled; portal shows the revocation as successful",
+    "priority": "medium",
+    "type": "negative"
+  },
+  {
+    "id": "TC-007",
+    "title": "Bulk CSV enrollment pre-registers multiple devices before physical arrival",
+    "preconditions": [
+      "Admin is logged into ManageXR portal",
+      "Workspace has sufficient device licenses for all serial numbers in the CSV",
+      "CSV file contains valid Meta Quest serial numbers in the required format"
+    ],
+    "steps": [
+      "Navigate to Devices > Bulk Enroll in the ManageXR portal",
+      "Upload a CSV file containing 5 valid Meta Quest serial numbers",
+      "Confirm the bulk enrollment submission",
+      "Review the enrollment status in the Devices list"
+    ],
+    "expected_result": "All 5 devices appear in the portal with 'Pending' status and are associated with the default device profile; admin receives a summary of the bulk enrollment operation",
+    "priority": "medium",
+    "type": "positive"
+  }
+]
